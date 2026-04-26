@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Estratégico Profesional</title>
+    <!-- Montserrat en sus pesos más pesados para máximo impacto -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00FBFF;   /* Cyan Eléctrico */
+            --secondary: #FF00F5; /* Magenta Neón */
+            --accent: #FFD600;    /* Amarillo Canva */
+            --bright-green: #00FF85; /* Verde Brillante */
+            --dark-bg: #0F172A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* FONDO DE OFICINA CORPORATIVA MODERNA */
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), 
+                        url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Líneas conectoras animadas */
+        .lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .line-path {
+            fill: none;
+            stroke: white;
+            stroke-width: 3;
+            stroke-dasharray: 10;
+            opacity: 0.3;
+            animation: moveLine 5s linear infinite;
+        }
+
+        @keyframes moveLine {
+            to { stroke-dashoffset: -100; }
+        }
+
+        /* NODO CENTRAL - IMPACTANTE */
+        .main-node {
+            background: white;
+            color: black;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            z-index: 10;
+            box-shadow: 0 0 50px rgba(0, 251, 255, 0.3);
+            animation: pulse 3s infinite ease-in-out;
+            width: 320px;
+        }
+
+        .main-node h1 {
+            font-weight: 900;
+            font-size: 2rem;
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        /* TARJETAS DE TEMAS */
+        .card {
+            position: absolute;
+            width: 300px;
+            padding: 25px;
+            border-radius: 20px;
+            z-index: 5;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+        }
+
+        .card:hover {
+            transform: scale(1.1) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            filter: brightness(1.2);
+        }
+
+        .card h2 {
+            font-weight: 900;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        /* Posiciones y Colores */
+        .t1 { top: 5%; left: 5%; background: var(--primary); animation: float 4s infinite ease-in-out; }
+        .t2 { top: 5%; right: 5%; background: var(--secondary); animation: float 5s infinite ease-in-out; }
+        .t3 { bottom: 5%; left: 5%; background: var(--accent); color: black; animation: float 4.5s infinite ease-in-out; }
+        .t4 { bottom: 5%; right: 5%; background: var(--bright-green); color: black; animation: float 5.5s infinite ease-in-out; }
+
+        /* Etiquetas */
+        .label {
+            display: inline-block;
+            background: rgba(0,0,0,0.15);
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* Animaciones de movimiento */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 50px rgba(0, 251, 255, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 0 80px rgba(0, 251, 255, 0.5); }
+        }
+
+        /* Entrada con Zoom */
+        .entry {
+            animation: entryAnim 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes entryAnim {
+            from { opacity: 0; transform: scale(0.7); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container { flex-direction: column; height: auto; padding-top: 50px; }
+            .card { position: relative; margin: 15px 0; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; width: 90%; }
+            .lines { display: none; }
+            .main-node { width: 90%; margin-bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Conectores Animados -->
+        <svg class="lines" viewBox="0 0 1200 800">
+            <path class="line-path" d="M 600 400 L 200 150" />
+            <path class="line-path" d="M 600 400 L 1000 150" />
+            <path class="line-path" d="M 600 400 L 200 650" />
+            <path class="line-path" d="M 600 400 L 1000 650" />
+        </svg>
+
+        <!-- Centro -->
+        <div class="main-node entry">
+            <h1>MAPA MENTAL</h1>
+        </div>
+
+        <!-- Temas -->
+        <div class="card t1 entry" style="animation-delay: 0.2s;">
+            <h2>La nueva situación</h2>
+        </div>
+
+        <div class="card t2 entry" style="animation-delay: 0.4s;">
+            <h2>La oferta de valor y el modelo del negocio</h2>
+        </div>
+
+        <div class="card t3 entry" style="animation-delay: 0.6s;">
+            <h2>Conceptos de producto y mercado</h2>
+        </div>
+
+        <div class="card t4 entry" style="animation-delay: 0.8s;">
+            <h2>Estrategias de producto-mercado</h2>
+        </div>
+    </div>
+
+</body>
+</html>
